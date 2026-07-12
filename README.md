@@ -5,83 +5,27 @@ escenarios probabilísticos, descuento a valor presente, guía de múltiplos de 
 (2025–2026), guardado de escenarios y exportación a PDF.
 
 ---
+Aplicación web educativa para estimar la valoración de una startup SaaS mediante el método First Chicago .
 
-## 1) Requisitos
+Funciones
+Escenarios optimistas, base y conservadores.
+Probabilidades y valor presente ponderado.
+Valoración pre-money y post-money.
+Estimación de participación del inversionista.
 
-- [Node.js](https://nodejs.org/) 18 o superior (incluye `npm`).
-- Una cuenta de [GitHub](https://github.com/).
-- Una cuenta de [Vercel](https://vercel.com/) **o** [Netlify](https://www.netlify.com/) (plan gratuito).
 
-## 2) Correr en tu computadora
 
-```bash
-npm install      # instala dependencias (una sola vez)
-npm run dev      # abre el servidor local en http://localhost:5173
-```
+Requisitos y arquitectura
+La aplicación no necesita servidor, base de datos ni proceso de compilación. React, ReactDOM, Babel y las fuentes se cargan desde servicios externos, por lo que la primera carga requiere conexión a internet.
 
-Para generar la versión de producción:
+Los ejercicios guardados permanecen únicamente en localStorageel navegador del usuario.
 
-```bash
-npm run build    # crea la carpeta /dist lista para publicar
-npm run preview  # previsualiza esa versión de producción
-```
+Aviso
+Herramienta con fines educativos e informativos. Los resultados dependen de los supuestos capturados y no constituirán asesoría financiera, legal ni de inversión.
 
-## 3) Subir a GitHub
+© Laboratorios LicitIA. 2026 Todos los Derechos Reservados LicitIa Bussines México
 
-```bash
-git init
-git add .
-git commit -m "LicitIA First Chicago - versión inicial"
-git branch -M main
-git remote add origin https://github.com/TU_USUARIO/licitia-first-chicago.git
-git push -u origin main
-```
 
-## 4) Publicar en un dominio
-
-### Opción A · Vercel (recomendado)
-1. Entra a vercel.com → **Add New… → Project**.
-2. Importa tu repositorio de GitHub.
-3. Vercel detecta Vite automáticamente. Deja los valores por defecto:
-   - Build command: `npm run build`
-   - Output directory: `dist`
-4. **Deploy**. Te dará una URL pública. Luego conecta tu dominio (ej. `valora.licitia.com`)
-   en *Project → Settings → Domains*.
-
-### Opción B · Netlify
-1. netlify.com → **Add new site → Import an existing project** → GitHub.
-2. Build command: `npm run build` · Publish directory: `dist`.
-3. **Deploy site** y conecta tu dominio.
-
-## 5) Notas importantes
-
-- **Guardado de escenarios:** esta versión usa `localStorage` del navegador
-  (`src/storage.js`). Los escenarios se guardan en el dispositivo del usuario, sin servidor.
-  Cuando quieras cuentas reales y sincronización en la nube, sustituye ese archivo por
-  llamadas a un backend (por ejemplo **Supabase**) sin tocar `App.jsx`.
-
-- **Muro de pago / suscripción:** para cobrar acceso, integra **Lemon Squeezy** (claves de
-  licencia) o **Stripe**. Un patrón simple: publica la pantalla de bienvenida y el ejemplo
-  de forma gratuita, y pon detrás del pago el guardar escenarios, el PDF con marca y los
-  benchmarks.
-
-- **Logo y marca:** el logotipo va incrustado en `src/App.jsx` como imagen embebida.
-  Para cambiarlo, reemplaza la constante `LOGO`.
-
-## Estructura
-
-```
-licitia-first-chicago/
-├── index.html
-├── package.json
-├── vite.config.js
-├── README.md
-└── src/
-    ├── main.jsx        # punto de entrada
-    ├── App.jsx         # la aplicación completa
-    ├── storage.js      # persistencia (localStorage)
-    └── index.css       # reset básico
-```
 
 ---
 
